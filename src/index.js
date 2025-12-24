@@ -7,8 +7,6 @@ const { initializeDatabase } = require("./db/db.connect");
 app.use(express.json());
 app.use(cors());
 
-initializeDatabase();
-
 // Import router files
 const authRouter = require("./routes/auth.routes");
 const teamRouter = require("./routes/team.routes");
@@ -28,6 +26,9 @@ app.use("/owners", ownerRouter);
 app.use("/report", reportRouter);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+(async () => {
+  await initializeDatabase();
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+})();
